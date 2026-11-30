@@ -1,0 +1,78 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stylecheck"
+version = "0.1.0"
+description = "Настраиваемый модуль проверки стиля кода и форматирования (Python + JS/TS)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Донец А.В.", email = "KaiFon-2@users.noreply.github.com" },
+    { name = "Калинин М.А.", email = "Syshacker20@users.noreply.github.com" },
+]
+keywords = ["lint", "formatter", "editorconfig", "pre-commit", "ci"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "tomli>=2.0; python_version < '3.11'",
+]
+
+[project.scripts]
+stylecheck = "stylecheck.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/KaiFon-2/MDK02_02_UP"
+Issues = "https://github.com/KaiFon-2/MDK02_02_UP/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.stylecheck]
+includes = [
+    ".py", ".pyi", ".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs",
+    ".json", ".css", ".scss", ".html", ".md", ".yaml", ".yml",
+]
+excludes = [
+    ".git", ".venv", "venv", "__pycache__", "node_modules",
+    ".tox", ".mypy_cache", ".pytest_cache", "build", "dist",
+]
+default_reporter = "text"
+fix = false
+max_line_length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --cov=stylecheck --cov-report=term-missing --cov-report=xml"
+filterwarnings = ["error"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310", "py311", "py312"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+known_first_party = ["stylecheck"]
+
+[tool.flake8]
+max-line-length = 100
+extend-ignore = ["E203", "W503"]
+exclude = [".git", "__pycache__", "build", "dist", ".venv"]

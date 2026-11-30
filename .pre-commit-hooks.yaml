@@ -1,0 +1,18 @@
+# Локальный хук для pre-commit: делает stylecheck доступным как hook
+# в любых проектах через `pre-commit add stylecheck`.
+# Использование в чужом репозитории:
+#   - repo: https://github.com/KaiFon-2/MDK02_02_UP
+#     rev: v0.1.0
+#     hooks:
+#       - id: stylecheck
+#         args: [--reporter=text]
+
+id: stylecheck
+name: stylecheck (multi-language code style checker)
+description: Проверка стиля кода для Python, JS/TS на основе .editorconfig.
+entry: stylecheck
+language: python
+language_version: python3
+types: [text]
+pass_filenames: true
+require_serial: false
