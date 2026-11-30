@@ -1,2 +1,0 @@
-[console_scripts]
-stylecheck = stylecheck.__main__:main
